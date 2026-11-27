@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Stats — Cosmic &amp; Time Journey</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="ivory">
+  <header class="topbar">
+    <div class="brand-pill">
+      <span>⏳</span>
+      <span>Life Stats</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="compatBtn" aria-label="Compatibility">💫 Match</button>
+      <button type="button" class="icon-btn" id="historyBtn" aria-label="Saved Profiles">📜 Saved (<span id="savedCount">0</span>)</button>
+      <button type="button" class="icon-btn" id="soundBtn" aria-label="Toggle Sound">🔊</button>
+      <button type="button" class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="main-card">
+    <section class="input-view" id="inputView">
+      <div class="hero">
+        <div class="hourglass-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 2h14"/><path d="M5 22h14"/>
+            <path d="M17 2v4.5a5 5 0 0 1-1.46 3.54L12 13.59 8.46 10.04A5 5 0 0 1 7 6.5V2"/>
+            <path d="M7 22v-4.5a5 5 0 0 1 1.46-3.54L12 10.41l3.54 3.55A5 5 0 0 1 17 17.5V22"/>
+          </svg>
+        </div>
+        <h1>Life Stats</h1>
+        <p class="subtitle">Discover your journey through time &amp; your cosmic nature.</p>
+      </div>
+
+      <form class="form-panel" id="statsForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="nameInput">Your Name</label>
+          <input type="text" id="nameInput" placeholder="e.g. Aarav, Maya..." maxlength="40" autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Date of Birth (DD / MM / YYYY)</span>
+          <div class="dob-row">
+            <input type="number" id="dayInput" placeholder="DD" min="1" max="31" inputmode="numeric" aria-label="Birth Day" />
+            <input type="number" id="monthInput" placeholder="MM" min="1" max="12" inputmode="numeric" aria-label="Birth Month" />
+            <input type="number" id="yearInput" placeholder="YYYY" min="1900" max="2026" inputmode="numeric" aria-label="Birth Year" />
+          </div>
+        </div>
+
+        <div class="field-group two-col">
+          <div>
+            <label class="field-label" for="timeInput">Birth Time (Optional)</label>
+            <input type="time" id="timeInput" value="08:30" />
+          </div>
+          <div>
+            <label class="field-label" for="placeInput">Birth City (Optional)</label>
+            <input type="text" id="placeInput" placeholder="e.g. Mumbai, London" maxlength="40" />
+          </div>
+        </div>
+
+        <button type="submit" class="cta-btn" id="revealBtn">
+          <span>Reveal Stats</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="error-banner" id="errorBanner" role="alert"></div>
+      </form>
+    </section>
+
+    <section class="results-view" id="resultsView" aria-live="polite">
+      <div class="result-header">
+        <div class="zodiac-hero">
+          <div class="zodiac-orb" id="zodiacOrb">♓</div>
+          <div class="zodiac-meta">
+            <h2 id="profileHeading">Pisces · Your Cosmic Profile</h2>
+            <p id="profileSubheading">Born on a Friday · Life Path 7</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="secondary-btn" id="downloadPngBtn">🖼️ Card PNG</button>
+          <button type="button" class="secondary-btn" id="exportTxtBtn">📄 Export</button>
+          <button type="button" class="secondary-btn" id="copyCardBtn">📋 Copy</button>
+          <button type="button" class="secondary-btn" id="resetBtn">← New</button>
+        </div>
+      </div>
+
+      <div class="bday-card" id="bdayCard">
+        <div class="bday-title" id="bdayTitle">🎂 Next Birthday Countdown</div>
+        <div class="bday-timer" id="bdayTimer">00d : 00h : 00m : 00s</div>
+      </div>
+
+      <div class="section-title">Journey Through Time</div>
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="section-title">Life Timeline</div>
+      <div class="timeline-list" id="timelineList"></div>
+
+      <div class="section-title">Astrology &amp; Elemental Balance</div>
+      <div class="nature-card">
+        <p id="natureSummary"></p>
+        <div class="bars-grid" id="barsGrid"></div>
+      </div>
+
+      <div class="section-title">Your Cosmic Affinities &amp; Favorites</div>
+      <div class="affinities-grid" id="affinitiesGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="compatModal" role="dialog" aria-modal="true" aria-labelledby="compatTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="compatTitle">💫 Cosmic Compatibility</h3>
+        <button type="button" class="secondary-btn" id="closeCompatBtn">Close</button>
+      </div>
+      <div class="two-col" style="margin-bottom:12px;">
+        <div>
+          <label class="field-label" for="signA">Sign 1</label>
+          <select id="signA" class="select-input"></select>
+        </div>
+        <div>
+          <label class="field-label" for="signB">Sign 2</label>
+          <select id="signB" class="select-input"></select>
+        </div>
+      </div>
+      <div class="compat-result" id="compatResult"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="historyTitle">Saved Profiles</h3>
+        <button type="button" class="secondary-btn" id="closeHistoryBtn">Close</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settingsTitle">Settings</h3>
+        <button type="button" class="secondary-btn" id="closeSettingsBtn">Close</button>
+      </div>
+      <div class="setting-row">
+        <span>Theme</span>
+        <select id="themeSelect" class="select-input" style="width:auto;height:38px;font-size:13px;">
+          <option value="ivory">Warm Ivory</option>
+          <option value="midnight">Midnight Starlight</option>
+          <option value="solar">Solar Gold</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span>Sound Effects</span>
+        <button type="button" class="secondary-btn" id="modalSoundToggle">On</button>
+      </div>
+      <div class="setting-row">
+        <span>Saved Profiles</span>
+        <button type="button" class="secondary-btn" id="clearHistoryBtn">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "life-stats-cosmic-profile",
+  "version": "3.0.0",
+  "description": "Personal time-and-identity dashboard with live birthday countdown, life timeline, zodiac astrology, and shareable profile card exports.",
+  "main": "index.html",
+  "scripts": {
+    "test": "node --check script.js"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "javascript",
+    "astrology",
+    "zodiac",
+    "life-stats",
+    "dashboard"
+  ],
+  "license": "MIT"
+}
